@@ -1,11 +1,9 @@
 {
   "name": "dbt shop demo",
   "image": "mcr.microsoft.com/devcontainers/python:3.12",
-  "postCreateCommand": "pip install -r requirements.txt && python scripts/load_raw.py",
-  "forwardPorts": [8080],
-  "portsAttributes": {
-    "8080": { "label": "dbt docs", "onAutoForward": "openBrowser" }
-  },
+  "postCreateCommand": "pip install -r requirements.txt && python scripts/load_raw.py && DBT_PROFILES_DIR=$PWD dbt deps",
+  "containerEnv": { "DBT_PROFILES_DIR": "${containerWorkspaceFolder}" },
+  "forwardPorts": [8001],
   "customizations": {
     "vscode": {
       "extensions": ["mechatroner.rainbow-csv"]

@@ -1,5 +1,7 @@
 # Where dbt connects. Here it is one DuckDB file in this folder, so nothing to install or pay for.
-# With BigQuery, Snowflake or Redshift only this file changes; the models stay the same.
+# Three targets, like a real team: dev (your own work), ci (pull request checks) and prod (the real tables).
+# All three use the same DuckDB file but different schemas. With BigQuery or Snowflake only this
+# file changes; the models stay the same.
 shop:
   target: dev
   outputs:
@@ -7,4 +9,14 @@ shop:
       type: duckdb
       path: shop.duckdb
       schema: dev
+      threads: 4
+    ci:
+      type: duckdb
+      path: shop.duckdb
+      schema: ci
+      threads: 4
+    prod:
+      type: duckdb
+      path: shop.duckdb
+      schema: prod
       threads: 4

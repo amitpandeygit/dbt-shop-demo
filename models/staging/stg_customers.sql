@@ -5,5 +5,6 @@ select
     {{ clean_text('email') }}        as email,
     {{ clean_text('city') }}         as city,
     signup_date,
-    updated_at
+    updated_at,
+    _loaded_at
 from {{ source('shop', 'customers') }}

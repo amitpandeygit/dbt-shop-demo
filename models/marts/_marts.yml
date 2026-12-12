@@ -2,7 +2,12 @@ version: 2
 
 models:
   - name: fct_orders
-    description: One row per order, with its items and payments. Built incrementally.
+    description: One row per order, with its items and payments. Built incrementally with MERGE.
+    data_tests:
+      # From dbt_utils: a whole-table rule written as a SQL expression.
+      - dbt_utils.expression_is_true:
+          arguments:
+            expression: "units >= item_lines"
     columns:
       - name: order_id
         description: The key of this table.
@@ -21,19 +26,56 @@ models:
         description: Total of all payments for the order, in rupees.
       - name: net_revenue
         description: items_amount, but 0 when the order was cancelled or returned.
+        data_tests: [not_negative]
+      - name: _loaded_at
+        description: When the loader delivered the order's newest row. Drives the incremental filter.
 
   - name: dim_customers
-    description: One row per customer, with region and lifetime order totals.
+    description: One row per customer, with region and lifetime order totals. Has an enforced contract.
+    config:
+      contract:
+        enforced: true
     columns:
       - name: customer_id
         description: The key of this table.
-        data_tests: [unique, not_null]
+        data_type: bigint
+        constraints:
+          - type: not_null
+        data_tests: [unique]
+      - name: customer_name
+        data_type: varchar
+      - name: email
+        data_type: varchar
+      - name: city_name
+        data_type: varchar
+      - name: state
+        data_type: varchar
       - name: region
         description: North, South, East or West, from the city_region seed.
-        data_tests:
-          - not_null
+        data_type: varchar
+        data_tests: [not_null]
+      - name: signup_date
+        data_type: date
+      - name: first_order_date
+        data_type: date
+      - name: last_order_date
+        data_type: date
+      - name: number_of_orders
+        data_type: bigint
       - name: lifetime_value
         description: Sum of net_revenue over all the customer's orders, in rupees.
+        data_type: decimal(12, 2)
+        data_tests: [not_negative]
 
   - name: rpt_monthly_sales_by_region
     description: Orders, revenue and average order value per month and region. Leaves out orders with net_revenue 0 (cancelled or returned).
+    data_tests:
+      # From dbt_utils: each month and region pair must appear only once.
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [order_month, region]
+      # From dbt_expectations: 6 months x 4 regions = 24 rows, so expect between 1 and 40.
+      - dbt_expectations.expect_table_row_count_to_be_between:
+          arguments:
+            min_value: 1
+            max_value: 40

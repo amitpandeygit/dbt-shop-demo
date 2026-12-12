@@ -294,3 +294,25 @@ order_item_id,order_id,product_id,product_name,category,quantity,unit_price_pais
 30302,3150,7,Ragi Cookies 200g,Snacks,3,9500
 30303,3150,10,Cotton Towel,Home,2,39900
 30304,3150,5,Cold Pressed Oil 1L,Staples,3,32000
+32010,3201,2,Filter Coffee 500g,Beverages,2,42000
+32011,3201,6,Mixed Namkeen 400g,Snacks,3,12000
+32012,3202,2,Filter Coffee 500g,Beverages,1,42000
+32013,3202,4,Toor Dal 1kg,Staples,1,16500
+32014,3202,9,Steel Bottle 1L,Home,1,54900
+32015,3203,3,Basmati Rice 5kg,Staples,2,69900
+32016,3203,10,Cotton Towel,Home,2,39900
+32017,3204,7,Ragi Cookies 200g,Snacks,3,9500
+32018,3204,5,Cold Pressed Oil 1L,Staples,2,32000
+32019,3205,6,Mixed Namkeen 400g,Snacks,3,12000
+32020,3206,8,Dark Chocolate 100g,Snacks,3,15000
+32021,3207,6,Mixed Namkeen 400g,Snacks,1,12000
+32022,3207,9,Steel Bottle 1L,Home,2,54900
+32023,3208,4,Toor Dal 1kg,Staples,3,16500
+32024,3209,2,Filter Coffee 500g,Beverages,3,42000
+32025,3209,5,Cold Pressed Oil 1L,Staples,2,32000
+32026,3210,10,Cotton Towel,Home,3,39900
+32027,3210,8,Dark Chocolate 100g,Snacks,1,15000
+32028,3210,5,Cold Pressed Oil 1L,Staples,2,32000
+32029,3211,6,Mixed Namkeen 400g,Snacks,2,12000
+32030,3211,1,Masala Chai 250g,Beverages,3,18000
+32031,3212,3,Basmati Rice 5kg,Staples,1,69900

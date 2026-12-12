@@ -1,0 +1,14 @@
+# Named selections, so a job can say "--selector nightly" instead of a long list of flags.
+selectors:
+  - name: nightly
+    description: What the nightly job builds - every model tagged daily, everything they need, and their tests.
+    definition:
+      method: tag
+      value: daily
+      parents: true
+
+  - name: finance
+    description: Only the models the finance team reads, and their tests.
+    definition:
+      method: tag
+      value: finance

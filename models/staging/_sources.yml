@@ -2,13 +2,18 @@ version: 2
 
 sources:
   - name: shop
-    description: Raw tables copied from the shop's app database by the loader script. dbt only reads them.
+    description: Raw tables copied from the shop's app database by the loader. dbt only reads them.
     schema: raw
+    config:
+      loaded_at_field: "_loaded_at::timestamptz"   # when the loader delivered the row (stored in UTC)
+      freshness:                         # how old the newest row may be
+        warn_after: {count: 12, period: hour}
+        error_after: {count: 24, period: hour}
     tables:
       - name: customers
         description: One row per customer, as the app stores it. Email and city are messy.
       - name: orders
-        description: One row per order. Status can be upper or lower case.
+        description: One row per order. Status can be upper or lower case. The loader may send a row twice.
       - name: order_items
         description: One row per product line in an order. Prices are in paise.
       - name: payments

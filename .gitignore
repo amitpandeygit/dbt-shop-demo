@@ -5,3 +5,6 @@ logs/
 *.duckdb.wal
 .user.yml
 __pycache__/
+docs_site/
+prod-artifacts/
+package-lock.yml

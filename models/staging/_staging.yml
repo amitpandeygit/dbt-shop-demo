@@ -13,11 +13,23 @@ models:
         description: Email in lower case with no spaces around it.
         data_tests:
           - not_null
+          # From the dbt_expectations package. A few bad emails should not stop the pipeline,
+          # so this test only warns, unless more than 10 rows are bad. The bad rows are saved
+          # to a table (store_failures), so someone can fix them at the source.
+          - dbt_expectations.expect_column_values_to_match_regex:
+              name: stg_customers_email_is_valid
+              arguments:
+                regex: '^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$'
+              config:
+                severity: error
+                warn_if: ">0"
+                error_if: ">10"
+                store_failures: true
       - name: city
         description: City in lower case. Used to look up the region in the city_region seed.
 
   - name: stg_orders
-    description: One clean row per order. Status is in lower case.
+    description: One clean row per order. Duplicate rows from the loader are removed; status is in lower case.
     columns:
       - name: order_id
         description: The order's id. The key of this table.
@@ -46,6 +58,7 @@ models:
         data_tests: [unique, not_null]
       - name: line_amount
         description: quantity times unit price, in rupees.
+        data_tests: [not_negative]
 
   - name: stg_payments
     description: One row per payment, with money in rupees.

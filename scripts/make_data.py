@@ -1,7 +1,14 @@
 """Make the fake shop data (run once by the author; the CSVs are in the repo).
-Batch 1 = the shop's first 6 months. Batch 2 = the next 2 weeks: new orders,
-some old orders change status, one customer moves city, and one new status
-'refunded' appears that our tests do not know about yet."""
+Batch 1 = the shop's first 6 months.
+Batch 2 = the next 2 weeks, with the problems real pipelines meet:
+  - 150 new orders, and 40 old orders that changed from shipped to delivered
+  - 2 orders with a new status 'refunded' that our tests do not know about yet
+  - 12 late orders: placed in April and May on the app while offline, synced only now,
+    so their updated_at is OLDER than the newest row we already have
+  - 5 duplicate rows: the loader retried and sent the same orders twice
+  - a new column 'channel' (app or web) that the source system started sending
+  - customer 5 moved city
+Batch 1 also has 4 customers whose email is missing the domain ending (bad data)."""
 import csv, random, datetime as dt
 random.seed(42)
 first = "Aarav Vivaan Aditya Ananya Diya Isha Kabir Meera Rohan Saanvi Arjun Kavya Neha Rahul Priya Vikram Sneha Karan Pooja Nikhil".split()
@@ -26,6 +33,8 @@ for cid in range(1, 301):
     fn, ln = random.choice(first), random.choice(last)
     email = f"  {fn}.{ln}{cid}@Example.com " if cid % 7 == 0 else f"{fn.lower()}.{ln.lower()}{cid}@example.com"
     signup = start + dt.timedelta(days=random.randint(0, 150), minutes=random.randint(0, 600))
+    if cid in (23, 87, 154, 266):
+        email = f"{fn.lower()}.{ln.lower()}{cid}@example"          # bad email: no .com
     customers.append([cid, fn, ln, email, random.choice(cities), signup.date().isoformat(), ts(signup)])
 
 next_pay = [50001]
@@ -76,8 +85,16 @@ for o in random.sample([o for o in o1 if o[3].lower() == "shipped"], 40):
     updates.append([o[0], o[1], o[2], "delivered", ts(when)])   # shipped -> delivered
 c_move = list(customers[4]); c_move[4] = "Bengaluru"
 c_move[6] = ts(start + dt.timedelta(days=190))              # customer 5 moved city
+# 12 late orders: placed in April-May, updated_at also in April-May, but they arrive only now
+o_late, i_late, p_late = make_orders(3201, 12, 95, 140)
+# the source now sends a new column, channel
+all2 = o2 + updates + o_late
+for o in all2:
+    o.append(random.choices(["app", "web"], [65, 35])[0])
+dups = [list(o) for o in random.sample(o2, 5)]          # the loader sent these 5 twice
 write("data/raw/batch2/customers.csv", H_C, [c_move])
-write("data/raw/batch2/orders.csv", H_O, o2 + updates)
-write("data/raw/batch2/order_items.csv", H_I, i2)
-write("data/raw/batch2/payments.csv", H_P, p2)
-print("customers", len(customers), "orders", len(o1), "+", len(o2), "new and", len(updates), "updated")
+write("data/raw/batch2/orders.csv", H_O + ["channel"], all2 + dups)
+write("data/raw/batch2/order_items.csv", H_I, i2 + i_late)
+write("data/raw/batch2/payments.csv", H_P, p2 + p_late)
+print("customers", len(customers), "orders", len(o1), "| batch 2:", len(o2), "new,", len(updates),
+      "updated,", len(o_late), "late,", len(dups), "duplicate rows")

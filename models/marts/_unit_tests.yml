@@ -1,0 +1,49 @@
+version: 2
+
+# Unit tests check the logic of one model with a few hand-made rows, before any real data is built.
+# They answer "is my SQL right?", while data tests answer "is today's data right?".
+unit_tests:
+  - name: stg_orders_keeps_newest_copy_and_lowers_status
+    description: When the loader sends an order twice, keep only the newest copy. Status becomes lower case.
+    model: stg_orders
+    given:
+      - input: source('shop', 'orders')
+        rows:
+          - {order_id: 1, customer_id: 10, order_date: 2026-03-01, status: SHIPPED,   updated_at: "2026-03-01 10:00:00", _loaded_at: "2026-03-02 01:00:00"}
+          - {order_id: 1, customer_id: 10, order_date: 2026-03-01, status: DELIVERED, updated_at: "2026-03-04 09:00:00", _loaded_at: "2026-03-05 01:00:00"}
+          - {order_id: 2, customer_id: 11, order_date: 2026-03-02, status: placed,    updated_at: "2026-03-02 12:00:00", _loaded_at: "2026-03-03 01:00:00"}
+    expect:
+      rows:
+        - {order_id: 1, status: delivered}
+        - {order_id: 2, status: placed}
+
+  - name: fct_orders_net_revenue_is_zero_for_cancelled_and_returned
+    description: Cancelled and returned orders earn nothing; other orders earn the value of their items.
+    model: fct_orders
+    overrides:
+      macros:
+        is_incremental: false     # test the full-build version of the SQL
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_id: 1, status: delivered}
+          - {order_id: 2, status: cancelled}
+          - {order_id: 3, status: returned}
+      - input: ref('int_order_items_summed')
+        format: sql               # ephemeral models need their rows given as SQL
+        rows: |
+          select 1 as order_id, 2 as item_lines, 3 as units, 500.00 as items_amount union all
+          select 2, 1, 1, 200.00 union all
+          select 3, 1, 2, 300.00
+      - input: ref('int_order_payments_pivoted')
+        format: sql
+        rows: |
+          select 1 as order_id, 500.00 as upi_amount, 0.00 as card_amount, 0.00 as cod_amount,
+                 0.00 as wallet_amount, 500.00 as total_paid union all
+          select 2, 200.00, 0.00, 0.00, 0.00, 200.00 union all
+          select 3, 300.00, 0.00, 0.00, 0.00, 300.00
+    expect:
+      rows:
+        - {order_id: 1, net_revenue: 500.00}
+        - {order_id: 2, net_revenue: 0}
+        - {order_id: 3, net_revenue: 0}

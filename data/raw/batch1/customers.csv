@@ -21,7 +21,7 @@ customer_id,first_name,last_name,email,city,signup_date,updated_at
 20,Kabir,Joshi,kabir.joshi20@example.com,Jaipur,2026-05-08,2026-05-08 15:45:00
 21,Diya,Reddy,  Diya.Reddy21@Example.com ,Lucknow,2026-02-05,2026-02-05 13:12:00
 22,Karan,Reddy,karan.reddy22@example.com,Ahmedabad,2026-05-30,2026-05-30 16:18:00
-23,Neha,Patel,neha.patel23@example.com,Lucknow,2026-02-26,2026-02-26 11:21:00
+23,Neha,Patel,neha.patel23@example,Lucknow,2026-02-26,2026-02-26 11:21:00
 24,Vikram,Verma,vikram.verma24@example.com,Bengaluru ,2026-01-13,2026-01-13 10:52:00
 25,Isha,Rao,isha.rao25@example.com,kolkata,2026-04-19,2026-04-19 10:05:00
 26,Neha,Kulkarni,neha.kulkarni26@example.com,Hyderabad,2026-04-30,2026-04-30 18:01:00
@@ -85,7 +85,7 @@ customer_id,first_name,last_name,email,city,signup_date,updated_at
 84,Meera,Joshi,  Meera.Joshi84@Example.com ,Lucknow,2026-01-27,2026-01-27 15:02:00
 85,Rahul,Kulkarni,rahul.kulkarni85@example.com,Bengaluru ,2026-02-09,2026-02-09 13:02:00
 86,Isha,Bose,isha.bose86@example.com,Bengaluru ,2026-04-16,2026-04-16 09:25:00
-87,Arjun,Rao,arjun.rao87@example.com,Hyderabad,2026-04-16,2026-04-16 13:14:00
+87,Arjun,Rao,arjun.rao87@example,Hyderabad,2026-04-16,2026-04-16 13:14:00
 88,Isha,Rao,isha.rao88@example.com,Mumbai,2026-01-28,2026-01-28 15:31:00
 89,Vikram,Nair,vikram.nair89@example.com,Delhi,2026-02-21,2026-02-21 16:51:00
 90,Saanvi,Khan,saanvi.khan90@example.com,Mumbai,2026-02-28,2026-02-28 12:48:00
@@ -152,7 +152,7 @@ customer_id,first_name,last_name,email,city,signup_date,updated_at
 151,Rahul,Khan,rahul.khan151@example.com,chennai,2026-03-10,2026-03-10 14:30:00
 152,Aditya,Reddy,aditya.reddy152@example.com,Jaipur,2026-04-26,2026-04-26 13:09:00
 153,Pooja,Kulkarni,pooja.kulkarni153@example.com,Mumbai,2026-04-08,2026-04-08 14:44:00
-154,Vikram,Khan,  Vikram.Khan154@Example.com ,Jaipur,2026-03-25,2026-03-25 12:06:00
+154,Vikram,Khan,vikram.khan154@example,Jaipur,2026-03-25,2026-03-25 12:06:00
 155,Kabir,Patel,kabir.patel155@example.com,Hyderabad,2026-03-08,2026-03-08 14:48:00
 156,Nikhil,Mehta,nikhil.mehta156@example.com,Mumbai,2026-03-12,2026-03-12 18:29:00
 157,Sneha,Nair,sneha.nair157@example.com,kolkata,2026-01-22,2026-01-22 13:07:00
@@ -264,7 +264,7 @@ customer_id,first_name,last_name,email,city,signup_date,updated_at
 263,Meera,Iyer,meera.iyer263@example.com,pune,2026-05-25,2026-05-25 12:30:00
 264,Karan,Nair,karan.nair264@example.com,chennai,2026-05-31,2026-05-31 12:41:00
 265,Arjun,Rao,arjun.rao265@example.com,Hyderabad,2026-02-07,2026-02-07 09:02:00
-266,Diya,Iyer,  Diya.Iyer266@Example.com ,Bengaluru ,2026-05-19,2026-05-19 13:16:00
+266,Diya,Iyer,diya.iyer266@example,Bengaluru ,2026-05-19,2026-05-19 13:16:00
 267,Ananya,Joshi,ananya.joshi267@example.com,Mumbai,2026-01-07,2026-01-07 11:14:00
 268,Kavya,Rao,kavya.rao268@example.com,Mumbai,2026-03-02,2026-03-02 14:31:00
 269,Isha,Reddy,isha.reddy269@example.com,kolkata,2026-01-14,2026-01-14 11:09:00
