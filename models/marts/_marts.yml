@@ -74,8 +74,12 @@ models:
       - dbt_utils.unique_combination_of_columns:
           arguments:
             combination_of_columns: [order_month, region]
-      # From dbt_expectations: 6 months x 4 regions = 24 rows, so expect between 1 and 40.
-      - dbt_expectations.expect_table_row_count_to_be_between:
-          arguments:
-            min_value: 1
-            max_value: 40
+    columns:
+      - name: avg_order_value
+        description: revenue divided by orders, in rupees.
+        data_tests:
+          # From dbt_utils: the value must lie in a range.
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: false

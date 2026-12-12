@@ -49,7 +49,7 @@ os.environ["DBT_LOG_FORMAT"] = "text"                        # plain log lines, 
 !python scripts/load_raw.py
 """)
 code("""
-# Install the packages listed in packages.yml (dbt_utils, dbt_expectations) into dbt_packages/
+# Install the package listed in packages.yml (dbt_utils) into dbt_packages/
 !cat packages.yml
 !dbt deps
 """)
@@ -225,8 +225,8 @@ code("""
 md("""
 **Warn instead of fail, and save the bad rows.** The email test uses `warn_if: ">0"` and `error_if: ">10"`: a few bad emails warn, more than 10 stop the pipeline. With `store_failures: true`, the bad rows are saved to a table, so someone can fix them at the source.
 """)
-code("""!dbt show --inline "select * from dev_test_failures.stg_customers_email_is_valid" """)
-md("**Packages.** `dbt deps` installed `dbt_utils` and `dbt_expectations`. Their tests are used in YAML like the built-in ones:")
+code("""!dbt show --inline "select customer_id, email, city from dev_test_failures.stg_customers_email_is_valid" """)
+md("**Packages.** `dbt deps` installed `dbt_utils`. Its tests are used in YAML like the built-in ones: `expression_is_true` (the email rule above), `unique_combination_of_columns` and `accepted_range`.")
 code("""
 !ls dbt_packages
 !cat models/marts/_marts.yml | head -30

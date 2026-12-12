@@ -18,7 +18,7 @@ Two weeks later, batch 2 brings the problems real pipelines meet: late orders, d
 | Topic | What the demo shows |
 |---|---|
 | Real-world incrementals | MERGE on `order_id`; filtering on `_loaded_at` so late rows are not missed; deduplication in staging; `on_schema_change` when a new column arrives; `--full-refresh` |
-| Testing beyond basics | unit tests; a custom generic test; `dbt_utils` and `dbt_expectations` packages; warn and error thresholds; `store_failures`; a reconciliation test; source freshness |
+| Testing beyond basics | unit tests; a custom generic test; the `dbt_utils` package; warn and error thresholds; `store_failures`; a reconciliation test; source freshness |
 | Production workflow | dev, ci and prod targets; `generate_schema_name`; variables; tags and selectors; an enforced model contract; slim CI with `state:modified+` and `--defer` |
 | dbt v2 | the v2 engine with built-in DuckDB; docs as a static site; static analysis that finds a wrong column before the query runs |
 
@@ -40,7 +40,7 @@ raw tables  ->  staging  ->  intermediate  ->  marts          ->  tests and docs
 | `macros/` | `paise_to_rupees`, `clean_text`, and `generate_schema_name` (clean schema names in prod). |
 | `seeds/city_region.csv` | Small fixed list: city to state and region. |
 | `snapshots/snap_customers.yml` | Keeps the history of customer changes. |
-| `packages.yml` | `dbt_utils` and `dbt_expectations`, installed with `dbt deps`. |
+| `packages.yml` | `dbt_utils`, installed with `dbt deps`. |
 | `selectors.yml` | Named selections: `nightly` and `finance`. |
 | `dbt_project.yml` | Project settings, variables, and defaults per folder. |
 | `profiles.yml` | The connection: one DuckDB file, with `dev`, `ci` and `prod` targets. |
