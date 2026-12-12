@@ -102,7 +102,7 @@ code("""!dbt build""")
 md("**The lineage graph.** dbt v2 writes the documentation as a static website. We serve it from the notebook. Click a model, then the lineage view, to see the DAG.")
 code("""
 !dbt docs generate --output-dir docs_site
-!nohup python -m http.server 8001 --directory docs_site > docs.log 2>&1 &
+!pkill -f "http.server 8001"; nohup python -m http.server 8001 --directory /content/dbt-shop-demo/docs_site > docs.log 2>&1 &
 import time; time.sleep(3)
 from google.colab import output
 output.serve_kernel_port_as_iframe(8001, height=650)
@@ -129,7 +129,10 @@ md("""
 """)
 code("""!dbt show --inline "select table_schema, table_name, table_type from information_schema.tables where table_schema like 'dev%' order by 1, 2" --limit 20""")
 md("Ephemeral models are not in the list. They are pasted into `fct_orders` as CTEs:")
-code("""!dbt compile -s fct_orders | head -50""")
+code("""
+!dbt compile -s fct_orders --quiet
+!grep -v '^\\s*$' target/compiled/shop/models/marts/fct_orders.sql | head -40
+""")
 md("**Change a materialisation.** One line of config turns the view into a table. Then we put it back.")
 code("""
 !sed -i "1i {{ config(materialized='table') }}" models/staging/stg_orders.sql
