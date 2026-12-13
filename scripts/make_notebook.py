@@ -339,7 +339,7 @@ explain(
     "If ephemeral models are never created, where did they go? dbt pastes their SQL into the models that use them. We prove that by looking at the SQL dbt actually sends for `fct_orders`.",
     [
         ("!dbt compile -s fct_orders --quiet", "turn `fct_orders` into plain SQL (all Jinja filled in) without running it. dbt writes the result to the `target/compiled/` folder."),
-        ("!grep -v '^\\\\s*$' ... | head -40", "print the first 40 lines of that compiled file, skipping empty lines (`grep -v '^\\\\s*$'` removes blank lines)."),
+        ("!grep -v '^\\s*$' ... | head -40", "print the first 40 lines of that compiled file, skipping empty lines (`grep -v '^\\s*$'` removes blank lines)."),
     ],
     "`with __dbt__cte__int_order_items_summed as (...)` near the top: the intermediate model, pasted in as a CTE. Also every `ref()` is now a real table name.",
 )
@@ -446,7 +446,7 @@ explain(
     "We want to see the actual SQL dbt sent to the warehouse for the incremental run, to understand what `incremental_strategy='merge'` does.",
     [
         ("sed -n '/MERGE INTO/,$p' target/run/shop/models/marts/fct_orders.sql", "dbt saves the SQL it ran in `target/run/`. This prints the file from the line `MERGE INTO` to the end."),
-        ("grep -v '^\\\\s*$' | head -12", "drop blank lines and show the first 12."),
+        ("grep -v '^\\s*$' | head -12", "drop blank lines and show the first 12."),
     ],
     "`MERGE INTO ... USING ... ON ... order_id`, then `WHEN MATCHED THEN UPDATE` (existing order: update it) and `WHEN NOT MATCHED THEN INSERT` (new order: add it).",
 )
@@ -481,8 +481,8 @@ md("""
 explain(
     "A new column in the source is a common real-world change. We add it to our models and let the incremental run add it to the existing table.",
     [
-        ("sed -i \"s/^    lower(status)   as status,/...\\\\n    channel,/\" models/staging/stg_orders.sql", "add a `channel,` line after the status line in staging (`\\\\n` means a new line)."),
-        ("sed -i \"s/^    o.status,/...\\\\n    o.channel,/\" models/marts/fct_orders.sql", "do the same in the fact table."),
+        ("sed -i \"s/^    lower(status)   as status,/...\\n    channel,/\" models/staging/stg_orders.sql", "add a `channel,` line after the status line in staging (`\\n` means a new line)."),
+        ("sed -i \"s/^    o.status,/...\\n    o.channel,/\" models/marts/fct_orders.sql", "do the same in the fact table."),
         ("!grep -n \"channel\" ...", "show both new lines."),
         ("!dbt run -s stg_orders fct_orders", "rebuild the two models. Because of `on_schema_change='append_new_columns'`, dbt runs `alter table ... add column channel` and then the MERGE."),
         ("dbt show --inline \"select channel, count(*) ... group by 1\"", "count orders per channel."),
@@ -570,7 +570,7 @@ code("""
 explain(
     "`refunded` is a real new status, not an error. So we change our rules: allow it in the test, and count it as zero revenue in the fact table.",
     [
-        ("sed -i \"s/'cancelled', 'returned'\\\\]/...'refunded']/\" models/staging/_staging.yml", "add `refunded` to the allowed values."),
+        ("sed -i \"s/'cancelled', 'returned'\\]/...'refunded']/\" models/staging/_staging.yml", "add `refunded` to the allowed values."),
         ("sed -i \"s/when o.status in ('cancelled', 'returned') then 0/...\" models/marts/fct_orders.sql", "add `refunded` to the statuses that earn nothing."),
         ("!grep -n \"refunded\" ...", "show both edits."),
         ("!dbt build -s stg_orders+", "build and test the same part of the DAG again."),
@@ -797,7 +797,7 @@ md("""
 explain(
     "We play a developer opening a pull request: we change one model, then ask dbt what changed compared with production.",
     [
-        ("sed -i \"s/... as avg_order_value/... as avg_order_value,\\\\n    count(distinct o.customer_id) as customers/\" ...", "add a new column, `customers`, to the report. This is our pull request change."),
+        ("sed -i \"s/... as avg_order_value/... as avg_order_value,\\n    count(distinct o.customer_id) as customers/\" ...", "add a new column, `customers`, to the report. This is our pull request change."),
         ("!git diff ...", "show the change, as a reviewer would see it."),
         ("!dbt ls -s state:modified+ --state prod-artifacts -q", "compare the current code with prod's saved manifest and list what changed, plus everything after it."),
     ],
